@@ -1,0 +1,541 @@
+{
+  "scales": [
+    {
+      "id": "gcs",
+      "name": "GCS 格拉斯哥昏迷评分",
+      "category": "神经内科",
+      "description": "用于评估意识障碍程度",
+      "items": [
+        {
+          "name": "睁眼反应",
+          "code": "E",
+          "options": [
+            {"label": "自发睁眼", "value": 4},
+            {"label": "呼唤睁眼", "value": 3},
+            {"label": "刺痛睁眼", "value": 2},
+            {"label": "不睁眼", "value": 1}
+          ]
+        },
+        {
+          "name": "言语反应",
+          "code": "V",
+          "options": [
+            {"label": "定向正常", "value": 5},
+            {"label": "言语错乱", "value": 4},
+            {"label": "不恰当词汇", "value": 3},
+            {"label": "不可理解的声音", "value": 2},
+            {"label": "不言语", "value": 1}
+          ]
+        },
+        {
+          "name": "运动反应",
+          "code": "M",
+          "options": [
+            {"label": "按嘱动作", "value": 6},
+            {"label": "刺痛定位", "value": 5},
+            {"label": "刺痛屈曲", "value": 4},
+            {"label": "异常屈曲", "value": 3},
+            {"label": "异常伸展", "value": 2},
+            {"label": "不动", "value": 1}
+          ]
+        }
+      ],
+      "interpretation": [
+        {"min": 13, "max": 15, "text": "轻度昏迷", "color": "green"},
+        {"min": 9, "max": 12, "text": "中度昏迷", "color": "yellow"},
+        {"min": 3, "max": 8, "text": "重度昏迷", "color": "red"}
+      ]
+    },
+    {
+      "id": "apache2",
+      "name": "APACHE II 评分",
+      "category": "重症医学",
+      "description": "急性生理与慢性健康评分，评估危重症患者病情（0-71分）",
+      "items": [
+        {
+          "name": "体温 (℃)",
+          "code": "T",
+          "options": [
+            {"label": "36.0-38.4", "value": 0},
+            {"label": "38.5-38.9", "value": 1},
+            {"label": "34.0-35.9", "value": 2},
+            {"label": "32.0-33.9", "value": 3},
+            {"label": "≥39.0 或 ≤31.9", "value": 4}
+          ]
+        },
+        {
+          "name": "平均动脉压 (mmHg)",
+          "code": "MAP",
+          "options": [
+            {"label": "70-109", "value": 0},
+            {"label": "50-69 或 110-129", "value": 2},
+            {"label": "130-159", "value": 3},
+            {"label": "≥160 或 ≤49", "value": 4}
+          ]
+        },
+        {
+          "name": "心率 (次/分)",
+          "code": "HR",
+          "options": [
+            {"label": "70-109", "value": 0},
+            {"label": "55-69 或 110-139", "value": 2},
+            {"label": "40-54 或 140-179", "value": 3},
+            {"label": "≥180 或 ≤39", "value": 4}
+          ]
+        },
+        {
+          "name": "呼吸频率 (次/分)",
+          "code": "RR",
+          "options": [
+            {"label": "12-24", "value": 0},
+            {"label": "10-11 或 25-34", "value": 1},
+            {"label": "6-9", "value": 2},
+            {"label": "≥35 或 ≤5", "value": 4}
+          ]
+        },
+        {
+          "name": "氧合 - PaO2 (mmHg，假设 FiO2<0.5)",
+          "code": "O2",
+          "options": [
+            {"label": ">70", "value": 0},
+            {"label": "61-70", "value": 1},
+            {"label": "55-60", "value": 3},
+            {"label": "<55", "value": 4}
+          ]
+        },
+        {
+          "name": "动脉血 pH",
+          "code": "pH",
+          "options": [
+            {"label": "7.33-7.49", "value": 0},
+            {"label": "7.50-7.59", "value": 1},
+            {"label": "7.25-7.32", "value": 2},
+            {"label": "7.15-7.24", "value": 3},
+            {"label": "≥7.60 或 <7.15", "value": 4}
+          ]
+        },
+        {
+          "name": "血钠 (mmol/L)",
+          "code": "Na",
+          "options": [
+            {"label": "130-149", "value": 0},
+            {"label": "150-154", "value": 1},
+            {"label": "120-129 或 155-159", "value": 2},
+            {"label": "111-119", "value": 3},
+            {"label": "≥160 或 ≤110", "value": 4}
+          ]
+        },
+        {
+          "name": "血钾 (mmol/L)",
+          "code": "K",
+          "options": [
+            {"label": "3.5-5.4", "value": 0},
+            {"label": "3.0-3.4 或 5.5-5.9", "value": 1},
+            {"label": "2.5-2.9", "value": 2},
+            {"label": "<2.5 或 ≥6.0", "value": 4}
+          ]
+        },
+        {
+          "name": "血肌酐 (mg/dL)",
+          "code": "Cr",
+          "options": [
+            {"label": "0.6-1.4", "value": 0},
+            {"label": "1.5-1.9 或 <0.6", "value": 2},
+            {"label": "2.0-3.4", "value": 3},
+            {"label": "≥3.5", "value": 4}
+          ]
+        },
+        {
+          "name": "血细胞比容 (%)",
+          "code": "HCT",
+          "options": [
+            {"label": "30-45.9", "value": 0},
+            {"label": "20-29.9 或 46-49.9", "value": 2},
+            {"label": "<20 或 ≥50", "value": 4}
+          ]
+        },
+        {
+          "name": "白细胞 (×10⁹/L)",
+          "code": "WBC",
+          "options": [
+            {"label": "3-14.9", "value": 0},
+            {"label": "15-19.9", "value": 1},
+            {"label": "1-2.9 或 20-39.9", "value": 2},
+            {"label": "≥40 或 <1", "value": 4}
+          ]
+        },
+        {
+          "name": "GCS 项（15 - GCS）",
+          "code": "GCS",
+          "options": [
+            {"label": "GCS 15", "value": 0},
+            {"label": "GCS 14", "value": 1},
+            {"label": "GCS 13", "value": 2},
+            {"label": "GCS 12", "value": 3},
+            {"label": "GCS 11", "value": 4},
+            {"label": "GCS 10", "value": 5},
+            {"label": "GCS 9", "value": 6},
+            {"label": "GCS 8", "value": 7},
+            {"label": "GCS 7", "value": 8},
+            {"label": "GCS 6", "value": 9},
+            {"label": "GCS 5", "value": 10},
+            {"label": "GCS 4", "value": 11},
+            {"label": "GCS 3", "value": 12}
+          ]
+        },
+        {
+          "name": "年龄",
+          "code": "Age",
+          "options": [
+            {"label": "<44 岁", "value": 0},
+            {"label": "45-54 岁", "value": 2},
+            {"label": "55-64 岁", "value": 3},
+            {"label": "65-74 岁", "value": 5},
+            {"label": "≥75 岁", "value": 6}
+          ]
+        },
+        {
+          "name": "慢性健康状况",
+          "code": "CH",
+          "options": [
+            {"label": "无严重器官功能不全", "value": 0},
+            {"label": "择期手术术后 + 严重器官不全", "value": 2},
+            {"label": "非手术/急诊术后 + 严重器官不全", "value": 5}
+          ]
+        }
+      ],
+      "interpretation": [
+        {"min": 0, "max": 14, "text": "非重症（死亡率较低）", "color": "green"},
+        {"min": 15, "max": 24, "text": "重症（死亡率较高）", "color": "yellow"},
+        {"min": 25, "max": 71, "text": "极重症（死亡率极高）", "color": "red"}
+      ]
+    },
+    {
+      "id": "cha2ds2vasc",
+      "name": "CHA2DS2-VASc 评分",
+      "category": "心血管",
+      "description": "房颤患者卒中风险预测（0-9分）",
+      "items": [
+        {
+          "name": "心力衰竭 (C)",
+          "code": "C",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有", "value": 1}
+          ]
+        },
+        {
+          "name": "高血压 (H)",
+          "code": "H",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有", "value": 1}
+          ]
+        },
+        {
+          "name": "年龄 ≥75 岁 (A2)",
+          "code": "A2",
+          "options": [
+            {"label": "否", "value": 0},
+            {"label": "是", "value": 2}
+          ]
+        },
+        {
+          "name": "糖尿病 (D)",
+          "code": "D",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有", "value": 1}
+          ]
+        },
+        {
+          "name": "卒中/TIA/血栓栓塞史 (S2)",
+          "code": "S2",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有", "value": 2}
+          ]
+        },
+        {
+          "name": "血管疾病 (V)",
+          "code": "V",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有（心梗/外周动脉病/主动脉斑块）", "value": 1}
+          ]
+        },
+        {
+          "name": "年龄 65-74 岁 (A)",
+          "code": "A",
+          "options": [
+            {"label": "否", "value": 0},
+            {"label": "是", "value": 1}
+          ]
+        },
+        {
+          "name": "女性 (Sc)",
+          "code": "Sc",
+          "options": [
+            {"label": "否", "value": 0},
+            {"label": "是", "value": 1}
+          ]
+        }
+      ],
+      "interpretation": [
+        {"min": 0, "max": 0, "text": "低危（年卒中风险 0.2%，无需抗凝）", "color": "green"},
+        {"min": 1, "max": 1, "text": "中危（年卒中风险 0.6%，考虑抗凝）", "color": "yellow"},
+        {"min": 2, "max": 9, "text": "高危（年卒中风险 ≥2.2%，推荐抗凝）", "color": "red"}
+      ]
+    },
+    {
+      "id": "meld",
+      "name": "MELD 评分",
+      "category": "消化内科",
+      "description": "终末期肝病模型，预测3个月死亡率（公式计算型，6-40分）",
+      "type": "formula",
+      "formula": "MELD = 3.78 × ln(胆红素) + 11.2 × ln(INR) + 9.57 × ln(肌酐) + 6.43",
+      "parameters": [
+        {"name": "总胆红素", "unit": "mg/dL", "min": 1.0, "note": "小于1.0按1.0计"},
+        {"name": "INR", "unit": "", "min": 1.0, "note": "小于1.0按1.0计"},
+        {"name": "血肌酐", "unit": "mg/dL", "min": 1.0, "max": 4.0, "note": "透析患者按4.0计"}
+      ],
+      "items": [],
+      "interpretation": [
+        {"min": 6, "max": 14, "text": "低危（3个月死亡率约2-6%）", "color": "green"},
+        {"min": 15, "max": 18, "text": "中危（3个月死亡率约20%）", "color": "yellow"},
+        {"min": 19, "max": 40, "text": "高危（3个月死亡率≥30%，建议肝移植评估）", "color": "red"}
+      ]
+    },
+    {
+      "id": "wells_pe",
+      "name": "Wells 评分（肺栓塞）",
+      "category": "呼吸内科",
+      "description": "肺栓塞临床可能性评估（0-12.5分）",
+      "items": [
+        {
+          "name": "DVT 临床症状",
+          "code": "DVT",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有（下肢肿胀、压痛）", "value": 3}
+          ]
+        },
+        {
+          "name": "PE 为最可能诊断",
+          "code": "PE",
+          "options": [
+            {"label": "否", "value": 0},
+            {"label": "是（其他诊断可能性更低）", "value": 3}
+          ]
+        },
+        {
+          "name": "心率 >100 次/分",
+          "code": "HR",
+          "options": [
+            {"label": "否", "value": 0},
+            {"label": "是", "value": 1.5}
+          ]
+        },
+        {
+          "name": "制动 ≥3 天或 4 周内手术",
+          "code": "Immo",
+          "options": [
+            {"label": "否", "value": 0},
+            {"label": "是", "value": 1.5}
+          ]
+        },
+        {
+          "name": "既往 DVT/PE 史",
+          "code": "Hx",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有", "value": 1.5}
+          ]
+        },
+        {
+          "name": "咯血",
+          "code": "Hem",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有", "value": 1}
+          ]
+        },
+        {
+          "name": "恶性肿瘤",
+          "code": "Mal",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "有（6个月内治疗或姑息）", "value": 1}
+          ]
+        }
+      ],
+      "interpretation": [
+        {"min": 0, "max": 1.9, "text": "低危（PE 可能性约 1.3%）", "color": "green"},
+        {"min": 2, "max": 6, "text": "中危（PE 可能性约 16%）", "color": "yellow"},
+        {"min": 6.1, "max": 12.5, "text": "高危（PE 可能性约 40%）", "color": "red"}
+      ]
+    },
+    {
+      "id": "nihss",
+      "name": "NIHSS 卒中量表",
+      "category": "神经内科",
+      "description": "美国国立卫生研究院卒中量表，评估脑卒中神经功能缺损（0-42分，共11项13子项）",
+      "items": [
+        {
+          "name": "1a. 意识水平",
+          "code": "1a",
+          "options": [
+            {"label": "清醒，反应敏锐", "value": 0},
+            {"label": "不清醒，轻度刺激可唤醒", "value": 1},
+            {"label": "需反复刺激或疼痛刺激才反应", "value": 2},
+            {"label": "仅反射性反应或无反应", "value": 3}
+          ]
+        },
+        {
+          "name": "1b. 意识水平提问（月份+年龄）",
+          "code": "1b",
+          "options": [
+            {"label": "两题均答对", "value": 0},
+            {"label": "一题答对", "value": 1},
+            {"label": "两题均不对", "value": 2}
+          ]
+        },
+        {
+          "name": "1c. 意识水平指令（睁眼+握手）",
+          "code": "1c",
+          "options": [
+            {"label": "两项均正确", "value": 0},
+            {"label": "一项正确", "value": 1},
+            {"label": "两项均不正确", "value": 2}
+          ]
+        },
+        {
+          "name": "2. 最佳凝视",
+          "code": "2",
+          "options": [
+            {"label": "正常", "value": 0},
+            {"label": "部分凝视麻痹", "value": 1},
+            {"label": "强迫偏斜/完全凝视麻痹", "value": 2}
+          ]
+        },
+        {
+          "name": "3. 视野",
+          "code": "3",
+          "options": [
+            {"label": "无视野缺失", "value": 0},
+            {"label": "部分偏盲", "value": 1},
+            {"label": "完全偏盲", "value": 2},
+            {"label": "双侧偏盲（含皮质盲）", "value": 3}
+          ]
+        },
+        {
+          "name": "4. 面瘫",
+          "code": "4",
+          "options": [
+            {"label": "正常对称", "value": 0},
+            {"label": "轻微瘫（鼻唇沟变浅）", "value": 1},
+            {"label": "部分瘫（下面部完全瘫）", "value": 2},
+            {"label": "完全瘫（单/双侧）", "value": 3}
+          ]
+        },
+        {
+          "name": "5a. 上肢运动（左）",
+          "code": "5L",
+          "options": [
+            {"label": "不下垂（保持10秒）", "value": 0},
+            {"label": "下垂但可抗重力", "value": 1},
+            {"label": "可抗重力但落下快", "value": 2},
+            {"label": "无抗重力 effort", "value": 3},
+            {"label": "无运动", "value": 4}
+          ]
+        },
+        {
+          "name": "5b. 上肢运动（右）",
+          "code": "5R",
+          "options": [
+            {"label": "不下垂（保持10秒）", "value": 0},
+            {"label": "下垂但可抗重力", "value": 1},
+            {"label": "可抗重力但落下快", "value": 2},
+            {"label": "无抗重力 effort", "value": 3},
+            {"label": "无运动", "value": 4}
+          ]
+        },
+        {
+          "name": "6a. 下肢运动（左）",
+          "code": "6L",
+          "options": [
+            {"label": "不下垂（保持5秒）", "value": 0},
+            {"label": "下垂但可抗重力", "value": 1},
+            {"label": "可抗重力但落下快", "value": 2},
+            {"label": "无抗重力 effort", "value": 3},
+            {"label": "无运动", "value": 4}
+          ]
+        },
+        {
+          "name": "6b. 下肢运动（右）",
+          "code": "6R",
+          "options": [
+            {"label": "不下垂（保持5秒）", "value": 0},
+            {"label": "下垂但可抗重力", "value": 1},
+            {"label": "可抗重力但落下快", "value": 2},
+            {"label": "无抗重力 effort", "value": 3},
+            {"label": "无运动", "value": 4}
+          ]
+        },
+        {
+          "name": "7. 肢体共济失调",
+          "code": "7",
+          "options": [
+            {"label": "无", "value": 0},
+            {"label": "一个肢体", "value": 1},
+            {"label": "两个肢体", "value": 2}
+          ]
+        },
+        {
+          "name": "8. 感觉",
+          "code": "8",
+          "options": [
+            {"label": "正常", "value": 0},
+            {"label": "轻中度感觉丧失", "value": 1},
+            {"label": "重度感觉丧失", "value": 2}
+          ]
+        },
+        {
+          "name": "9. 最佳语言",
+          "code": "9",
+          "options": [
+            {"label": "正常", "value": 0},
+            {"label": "轻中度失语", "value": 1},
+            {"label": "重度失语", "value": 2},
+            {"label": "无语言/完全性失语", "value": 3}
+          ]
+        },
+        {
+          "name": "10. 构音障碍",
+          "code": "10",
+          "options": [
+            {"label": "正常", "value": 0},
+            {"label": "轻中度构音障碍", "value": 1},
+            {"label": "重度构音障碍/无法发音", "value": 2}
+          ]
+        },
+        {
+          "name": "11. 消失/忽视",
+          "code": "11",
+          "options": [
+            {"label": "无异常", "value": 0},
+            {"label": "单一感觉模式忽视", "value": 1},
+            {"label": "多种感觉模式忽视", "value": 2}
+          ]
+        }
+      ],
+      "interpretation": [
+        {"min": 0, "max": 0, "text": "无神经功能缺损", "color": "green"},
+        {"min": 1, "max": 4, "text": "轻度卒中", "color": "green"},
+        {"min": 5, "max": 15, "text": "中度卒中", "color": "yellow"},
+        {"min": 16, "max": 20, "text": "中重度卒中", "color": "red"},
+        {"min": 21, "max": 42, "text": "重度卒中", "color": "red"}
+      ]
+    }
+  ]
+}

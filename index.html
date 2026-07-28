@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedScale - 临床评分量表计算器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50 flex flex-col m-0">
+
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">M</span>
+                </div>
+                <span class="text-xl font-bold text-gray-800">MedScale</span>
+            </div>
+            <div class="relative w-64">
+                <input id="searchInput" type="text" placeholder="搜索量表..." class="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-6 py-8">
+        <div class="mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">临床评分量表</h1>
+            <p class="text-gray-500 text-sm mt-1">选择量表开始计算</p>
+        </div>
+
+        <!-- 分类标签栏 -->
+        <div class="mb-6 flex flex-wrap gap-2">
+            <button data-category="全部" class="filter-btn active px-4 py-2 text-sm font-medium rounded-full bg-blue-600 text-white">全部</button>
+            <button data-category="神经内科" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-white text-gray-600 border border-gray-200 hover:border-blue-400 hover:text-blue-600">神经内科</button>
+            <button data-category="心血管" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-white text-gray-600 border border-gray-200 hover:border-blue-400 hover:text-blue-600">心血管</button>
+            <button data-category="重症医学" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-white text-gray-600 border border-gray-200 hover:border-blue-400 hover:text-blue-600">重症医学</button>
+            <button data-category="消化内科" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-white text-gray-600 border border-gray-200 hover:border-blue-400 hover:text-blue-600">消化内科</button>
+            <button data-category="呼吸内科" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-white text-gray-600 border border-gray-200 hover:border-blue-400 hover:text-blue-600">呼吸内科</button>
+        </div>
+
+        <!-- 量表卡片网格 -->
+        <div id="scalesGrid" class="grid grid-cols-2 gap-4">
+            <!-- 加载占位 -->
+            <div class="col-span-2 text-center text-gray-400 py-12">加载中...</div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-gray-100 mt-8">
+        <div class="max-w-6xl mx-auto px-6 py-4 text-center text-sm text-gray-500">
+            © 2026 MedScale | 仅供医学生学习使用
+        </div>
+    </footer>
+
+    <script>
+        let allScales = [];
+        let currentCategory = '全部';
+        let currentKeyword = '';
+
+        // 渲染单个卡片
+        function renderCard(scale) {
+            const hasItems = scale.items && scale.items.length > 0;
+            const isFormula = scale.type === 'formula';
+            const clickable = hasItems || isFormula;
+            const btnClass = clickable
+                ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                : 'bg-gray-100 text-gray-400 cursor-not-allowed';
+            const link = clickable
+                ? `href="calculator.html?id=${scale.id}"`
+                : 'href="#" onclick="return false;"';
+            const btnText = hasItems ? '开始计算' : (isFormula ? '查看公式' : '即将上线');
+
+            return `
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-3">
+                        <h2 class="text-lg font-semibold text-gray-800">${scale.name}</h2>
+                        <span class="text-xs bg-blue-50 text-blue-600 px-2 py-1 rounded">${scale.category}</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">${scale.description}</p>
+                    <a ${link} class="block w-full ${btnClass} text-sm py-2 rounded-lg transition text-center">${btnText}</a>
+                </div>
+            `;
+        }
+
+        // 渲染卡片列表
+        function renderGrid(scales) {
+            const grid = document.getElementById('scalesGrid');
+            if (scales.length === 0) {
+                grid.innerHTML = '<div class="col-span-2 text-center text-gray-400 py-12">未找到匹配的量表</div>';
+                return;
+            }
+            grid.innerHTML = scales.map(renderCard).join('');
+        }
+
+        // 综合过滤
+        function filterScales() {
+            let filtered = allScales;
+            // 分类过滤
+            if (currentCategory !== '全部') {
+                filtered = filtered.filter(s => s.category === currentCategory);
+            }
+            // 关键词过滤
+            if (currentKeyword) {
+                const kw = currentKeyword.toLowerCase();
+                filtered = filtered.filter(s =>
+                    s.name.toLowerCase().includes(kw) ||
+                    s.category.toLowerCase().includes(kw) ||
+                    s.description.toLowerCase().includes(kw)
+                );
+            }
+            renderGrid(filtered);
+        }
+
+        // 更新分类按钮状态
+        function updateCategoryButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const cat = btn.dataset.category;
+                if (cat === currentCategory) {
+                    btn.classList.remove('bg-white', 'text-gray-600', 'border-gray-200', 'hover:border-blue-400', 'hover:text-blue-600');
+                    btn.classList.add('bg-blue-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200', 'hover:border-blue-400', 'hover:text-blue-600');
+                }
+            });
+        }
+
+        // 加载量表数据
+        async function loadScales() {
+            try {
+                const res = await fetch('scales.json');
+                const data = await res.json();
+                allScales = data.scales;
+                filterScales();
+            } catch (err) {
+                document.getElementById('scalesGrid').innerHTML =
+                    '<div class="col-span-2 text-center text-red-400 py-12">量表数据加载失败</div>';
+            }
+        }
+
+        // 搜索过滤
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentKeyword = e.target.value.trim();
+            filterScales();
+        });
+
+        // 分类过滤
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCategory = btn.dataset.category;
+                updateCategoryButtons();
+                filterScales();
+            });
+        });
+
+        loadScales();
+    </script>
+
+</body>
+</html>
